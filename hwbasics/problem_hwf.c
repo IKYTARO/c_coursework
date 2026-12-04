@@ -33,15 +33,21 @@
  *   Партия 3: 11.3.2.1.1.1.1.2!
  ******************************************************************************/
 
-int fib_numbers[FIB_COUNT] = {1, 2};
+static int fib_numbers[FIB_COUNT] = {1, 2};
+static int fib_ready = 0;
 
-void calculate_fib_numbers() {
+static void ensure_fib_numbers() {
+  if (fib_ready) {
+    return;
+  }
   for (int i = 2; i < FIB_COUNT; i++) {
     fib_numbers[i] = fib_numbers[i - 2] + fib_numbers[i - 1];
   }
+  fib_ready = 1;
 }
 
 int get_least_significant_digit(int n) {
+  ensure_fib_numbers();
   int curr_digit = FIB_COUNT - 1;
   while (curr_digit > 1 && fib_numbers[curr_digit] > n) {
     curr_digit--;
@@ -69,7 +75,6 @@ int main() {
   int n, q, res;
   res = scanf("%d%d", &n, &q);
   assert(res == 2);
-  calculate_fib_numbers();
   n = next_turn(n, q);
   printf("%d\n", n);
   return EXIT_SUCCESS;
