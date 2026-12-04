@@ -10,5 +10,6 @@ format-check:
 
 clean:
 	rm -rf build
+	rm -f a.out
 
 .PHONY: format format-check
