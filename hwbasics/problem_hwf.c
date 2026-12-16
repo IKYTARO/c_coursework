@@ -34,7 +34,7 @@
  ******************************************************************************/
 
 static int fib_numbers[FIB_COUNT] = {1, 2};
-static int fib_ready = 0;
+static int fib_ready              = 0;
 
 static void ensure_fib_numbers() {
   if (fib_ready) {
@@ -74,7 +74,10 @@ int next_turn(int total, int possible) {
 int main() {
   int n, q, res;
   res = scanf("%d%d", &n, &q);
-  assert(res == 2);
+  if (res != 2) {
+    fprintf(stderr, "Wrong input\n");
+    abort();
+  }
   n = next_turn(n, q);
   printf("%d\n", n);
   return EXIT_SUCCESS;
