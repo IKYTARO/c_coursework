@@ -51,7 +51,7 @@ objdump -d -M intel ../tasks/crackme0/crackme.0.elf64.x > crackme0.dis
 - `-j .data`: ограничить дизассемблирование указанной секцией.
 
 ```bash
-objdump -S -j .data tasks/crackme0/crackme.0.elf64.x
+objdump -S -j .data ../tasks/crackme0/crackme.0.elf64.x
 ```
 
 В выводе получаем:
