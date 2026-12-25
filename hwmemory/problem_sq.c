@@ -46,25 +46,26 @@
  *   Выход   : arr = {1 1 1}, результат = 2
  ******************************************************************************/
 
-void swap(int *lhs, int *rhs) {
-  int tmp = *lhs;
-  *lhs    = *rhs;
-  *rhs    = tmp;
+void swap(int *arr, int a, int b) {
+  int tmp = arr[a];
+  arr[a]  = arr[b];
+  arr[b]  = tmp;
 }
 
-unsigned partition(int *arr, unsigned low, unsigned high) {
-  int pivot = arr[low];
-  int left = low + 1, right = high;
-  while (left < right) {
-    while (arr[left] <= pivot)
-      left++;
-    while (arr[right] >= pivot)
-      right--;
-    if (left < right)
-      swap(&arr[left], &arr[right]);
+unsigned partition(int *arr, unsigned start, unsigned last) {
+  if (start >= last) {
+    swap(arr, start, last);
+    return last;
   }
-  swap(&arr[left - 1], &arr[low]);
-  return left - 1;
+  int r = last;
+  for (unsigned i = last; i > start; --i) {
+    if (arr[i] <= arr[start]) {
+      continue;
+    }
+    swap(arr, i, r--);
+  }
+  swap(arr, start, r);
+  return r;
 }
 
 void print_fail(int *arr, int *shadow, int n, int i, int pivot) {
@@ -119,5 +120,4 @@ int main() {
   printf("%d\n", answ);
 
   free(parr);
-  return EXIT_SUCCESS;
 }
