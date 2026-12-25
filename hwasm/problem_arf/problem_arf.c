@@ -1,6 +1,6 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 long foo(unsigned x) {
   return round((log(log(x)) + log(x)) * x);
